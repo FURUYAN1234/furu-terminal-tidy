@@ -1,7 +1,7 @@
-FURU Terminal Tidy 1.0.0  |  API & privacy / APIとプライバシー
+FURU Terminal Tidy 1.0.1  |  API & privacy / APIとプライバシー
 
-No API key, server, cloud account or paid service is required. The app makes no network requests. It uses Windows APIs, WMI and UI Automation on this PC.
-APIキー、サーバー、クラウド登録、課金の設定はありません。アプリ自身はネットワークへ送信しません。このPCのWindows API、WMI、UI Automationを使います。
+No API key, server, cloud account or paid service is required. Only update checks and downloads use the network. It uses Windows APIs, WMI and UI Automation on this PC.
+APIキー、サーバー、クラウド登録、課金の設定はありません。更新確認とダウンロード時のみ通信します。このPCのWindows API、WMI、UI Automationを使います。
 
 Process metadata including command lines is queried locally for classification. The app samples cursor coordinates and console membership. It does not read screen text or record keystrokes. Hiding a window does not secure its data.
 判定時にコマンドラインを含むプロセス情報をローカルで照会し、カーソル位置とコンソールの参加プロセスを確認します。端末の本文やキー入力は記録しません。非表示は情報保護の機能ではありません。
@@ -12,6 +12,13 @@ events.log — time, executable and parent names, process/window IDs and decisio
 exclude.txt — full paths you chose to exclude. May contain your username. Review both files before sharing.
 除外した実行ファイルの絶対パス。ユーザー名を含み得ます。ログも設定も共有前に内容を確認してください。
 
+In a managed installation with local rules.tsv under %LOCALAPPDATA%\FuruTerminalTidy, settings and the Run entry use FuruTerminalTidy. These local rules stay on this PC.
+専用設定 rules.tsv を置いた管理用フォルダーでは、保存先と起動項目の名前に FuruTerminalTidy を使います。判定条件はPC内だけに保存します。
+
 Start at sign-in writes only the current user's launch entry when enabled.
 自動起動を有効にすると現在のユーザーの起動項目を設定します。
 HKCU\Software\Microsoft\Windows\CurrentVersion\Run → FuruTerminalTidyPublic
+
+Updates / アップデート
+HTTPS GET to raw.githubusercontent.com, FURUYAN1234/furu-terminal-tidy/main/update.txt and, for a newer version, FuruTerminalTidy.exe. GitHub sees the IP address and request headers. No process list, logs, settings or credentials are uploaded. To disable background requests, untick Automatic updates (updates.off in the settings folder). The manual check still connects and installs verified updates.
+GitHubの上記宛先へHTTPSで更新情報、新版がある場合はEXEを取得します。接続先にはIPアドレスとリクエストヘッダーが伝わります。プロセス一覧、ログ、設定、認証情報は送信しません。「自動アップデート」をオフにすると設定フォルダーに updates.off を保存して定期通信を止めます。手動確認時は通信し、検証できた新版をインストールします。

@@ -1,6 +1,6 @@
 # Reversible console management on Windows / Windowsのコンソールを元に戻せる形で整理する
 
-**FURU Terminal Tidy 1.0.0 · 2026-12-29 · FURU**
+**FURU Terminal Tidy 1.0.1 · 2026-12-29 · FURU**
 
 ## Question / 問い
 
@@ -39,3 +39,21 @@ for %i in (QuietHelper PromptWorker Manual InputHelper) do copy "%Q%\Launch.exe"
 ~~~
 
 [Process policy / 判定コード](../src/Policy.cs) · [Window lifecycle / 表示制御](../src/Tidy.cs) · [Probe / 観測コード](../tools/Probe.cs)
+
+## Applying updates / 本体の更新
+
+[The updater](../src/Updates.cs) checks a fixed GitHub path in a background task. A pinned RSA public key verifies the product, three-part version and SHA-256 digest. Only a higher version can trigger an EXE download. The application checks the staged assembly version and digest, then replaces the executable in its own directory with File.Replace. The previous image remains available for recovery. / [更新処理](../src/Updates.cs)は固定したGitHubのパスをバックグラウンドで確認します。内蔵したRSA公開鍵で製品名・3要素の版番号・SHA-256の署名を検証します。新版のみ取得し、保存後の版とハッシュを照合して同じフォルダーで差し替え、旧版を復旧用に残します。
+
+An idle instance waits for its successor to initialize before releasing the session mutex. If the successor cannot signal readiness, the running instance attempts to restore the previous file. With hidden windows the switch is deferred until restart. A Windows trial using a local feed advanced a test build to 1.0.1. [Checks](../tools/UpdateTests.cs) cover altered metadata, modified bytes, unavailable data and version ordering. / 自動再起動時は新版の初期化通知を受けてから旧版が終了し、新版が常駐を引き継ぎます。通知が届かなければ旧版ファイルの復旧を試みます。窓を収納中なら切替は次回起動時です。Windowsのローカル試験では試験版から1.0.1への移行を確認しました。改変、取得失敗、版の新旧は[試験コード](../tools/UpdateTests.cs)で判定します。
+
+## Maintaining the feed / 更新情報の作成
+
+Update VERSION and AssemblyVersion together, run build.cmd, then run tools/SignUpdate.ps1 on the signing machine. The script requires the existing non-exportable Windows user key matching the public key in the application. Regenerate SHA256SUMS.json last. Ship the EXE and update.txt in the same commit. Rebuilding changes the binary and invalidates the previous signature. / VERSION と AssemblyVersion をそろえて build.cmd を実行し、署名用PCで tools/SignUpdate.ps1 を実行します。本体の公開鍵と一致する、エクスポート不可の既存のWindowsユーザー鍵が必要です。最後に SHA256SUMS.json を作り直し、EXE と update.txt は同じコミットに入れます。再ビルドした場合は署名も作り直します。
+
+Run the following from the root of a fresh package in cmd.exe before rebuilding. / 展開直後のフォルダーで、再ビルドする前に次のコマンドで署名と異常系を確認できます。
+
+~~~cmd
+set "FX=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319"
+"%FX%\csc.exe" /nologo /target:exe /platform:x64 /codepage:65001 /main:Tidy.UpdateTests /out:"%TEMP%\TidyChecks.exe" /r:"%FX%\WPF\UIAutomationClient.dll" /r:"%FX%\WPF\UIAutomationTypes.dll" /r:"%FX%\WPF\WindowsBase.dll" src\*.cs tools\UpdateTests.cs
+"%TEMP%\TidyChecks.exe"
+~~~

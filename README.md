@@ -1,6 +1,8 @@
-# FURU Terminal Tidy v1.0.0
+# FURU Terminal Tidy v1.0.1
 
 **Keep the job running. Put the quiet window away. / 裏の処理を動かしたまま、静かな黒い窓を片づける。**
+
+[![noteで読む / Read the article](docs/note-button.svg)](https://note.com/happy_duck780/n/n77bd4ec04e70) [![PDFマニュアル / Open the manual](docs/manual-button.svg)](https://github.com/FURUYAN1234/furu-terminal-tidy/blob/main/docs/Manual.pdf)
 
 [Download ZIP / 最新版ZIP](https://github.com/FURUYAN1234/furu-terminal-tidy/archive/refs/heads/main.zip) · [GitHub / リポジトリ](https://github.com/FURUYAN1234/furu-terminal-tidy) · [Guide / 使い方](docs/Guide.txt) · [Privacy / 保存情報](docs/Privacy.txt)
 
@@ -24,6 +26,16 @@ A companion app launches a helper. A black window appears. Can you close it? Tid
 | Remove the app / 削除 | Disable sign-in launch, return to taskbar and quit, remove the folder / 自動起動をオフにし、タスクバーに戻して終了後、フォルダーを削除 |
 
 **Always show applies to an executable path.** Excluding node.exe can exclude many scripts. / **除外は実行ファイルのパス単位。** node.exeを除外すると同じ環境の別スクリプトも対象外です。
+
+## Updates / アップデート
+
+You can also open the included PDF from the tray menu. / トレイの「PDFマニュアル」から同梱版も開けます。
+
+**Automatic updates** are on by default. Tidy checks GitHub shortly after launch and every 24 hours. It verifies the publisher's update signature and the new EXE before replacing the running file. Right-click the tray icon to turn off automatic updates or select **Check for updates now**. / **自動アップデート** は初期設定でオンです。起動直後と以降24時間ごとにGitHubを確認し、更新情報の署名と新版EXEの一致を確認してから本体を差し替えます。トレイを右クリックすると、自動更新をオフにしたり **今すぐ更新を確認** を選んだりできます。
+
+With windows tucked away, while paused or with the menu open, the new version waits for the next launch. Choose **Restart to use** to apply it sooner. Otherwise Tidy restarts itself. Sign-in settings and exclusions stay in place. / 収納中の窓があるとき、一時停止中、メニューを開いているときは次回起動時に切り替わります。すぐ使うには **再起動して適用** を選びます。それ以外は本体が自動で再起動します。自動起動の設定と除外リストは引き継ぎます。
+
+Coming from 1.0.0? Quit Tidy and replace the extracted folder once using the ZIP above. Keep the same path for sign-in launch. / 1.0.0の場合は初回だけ終了して上のZIPを展開し直してください。自動起動を使う場合は元の場所に置きます。
 
 ## Why a window stays visible / 残る窓には理由があります
 

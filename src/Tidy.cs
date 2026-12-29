@@ -12,18 +12,19 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows.Automation;
 
-[assembly:System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly:System.Reflection.AssemblyVersion("1.0.1")]
+[assembly:System.Reflection.AssemblyInformationalVersion("1.0.1")]
+[assembly:System.Reflection.AssemblyFileVersion("1.0.1")]
 [assembly:System.Reflection.AssemblyProduct("FURU Terminal Tidy")]
 partial class Tidy : ApplicationContext
 {
-    const string Name = "FURU Terminal Tidy 1.0.0";
     static readonly string Dir = AppDomain.CurrentDomain.BaseDirectory;
-    static readonly string State = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FuruTerminalTidyPublic");
-    static readonly string LogFile = Path.Combine(State, "events.log");
     static readonly string Home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
     static readonly string Local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
+    static readonly string RunName = Managed ? "FuruTerminalTidy" : "FuruTerminalTidyPublic";
+    static readonly string State = Path.Combine(Local, RunName);
+    static readonly string LogFile = Path.Combine(State, "events.log");
+    static string Name { get { return (Managed ? "FURU 黒い窓の整理 " : "FURU Terminal Tidy ") + Current.ToString(3); } }
     static readonly string Win = Environment.GetFolderPath(Environment.SpecialFolder.System);
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
@@ -32,7 +33,7 @@ partial class Tidy : ApplicationContext
     static extern IntPtr GetProp(IntPtr h, string key);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     static extern IntPtr RemoveProp(IntPtr h, string key);
-    const string TrayMarker = "FuruTerminalTidyPublic.Owned.1";
+    static readonly string TrayMarker = RunName + ".Owned.1";
 
     static readonly int Session = Process.GetCurrentProcess().SessionId;
     delegate bool EnumProc(IntPtr w, IntPtr l);
@@ -130,7 +131,7 @@ partial class Tidy : ApplicationContext
         using (var q = new ManagementObjectSearcher(
                    "SELECT ProcessId,ParentProcessId,Name,ExecutablePath,CommandLine,CreationDate FROM Win32_Process " +
                    "WHERE SessionId=" +
-                   Session)) using (var rows = q.Get()) foreach (ManagementObject o in rows) using (o)
+                   Session + (rules.Count > 0 ? " OR Name='svchost.exe'" : ""))) using (var rows = q.Get()) foreach (ManagementObject o in rows) using (o)
         {
             int id = Convert.ToInt32(o["ProcessId"]);
             string n = (string)o["Name"];
@@ -184,8 +185,11 @@ partial class Tidy : ApplicationContext
                                     new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TabItem));
             if (tabs.Count != 1)
                 return false;
-            var panes = root.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty,
-                                                                                  ControlType.Document));
+            // Windows Terminal can report a pane as Text (TermControl)
+            // instead of Document. Count matching elements once, including splits.
+            var panes = root.FindAll(TreeScope.Descendants, new OrCondition(
+                new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Document),
+                new PropertyCondition(AutomationElement.ClassNameProperty, "TermControl")));
             return panes.Count == 1;
         }
         catch (Exception)
@@ -234,7 +238,6 @@ partial class Tidy : ApplicationContext
     static readonly string IgnoreFile = Path.Combine(State, "exclude.txt");
     static readonly HashSet<string> ignored = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     const string RunPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    const string RunName = "FuruTerminalTidyPublic";
     static string Launch
     {
         get {
@@ -317,6 +320,7 @@ partial class Tidy : ApplicationContext
             login.Enabled = false;
         }
         menu.Items.Add(login);
+        UpdateMenu();
         menu.Items
             .Add(L("Clear exclusions", "除外を解除") + " (" + ignored.Count + ")", null,
                  delegate {
@@ -333,6 +337,8 @@ partial class Tidy : ApplicationContext
                  })
             .Enabled = ignored.Count > 0;
         menu.Items.Add(L("Event log", "記録を見る"), null, delegate { Safe(() => OpenText(LogFile)); });
+        menu.Items.Add(L("PDF manual", "PDFマニュアル"), null,
+                       delegate { Safe(() => Process.Start(Path.Combine(Dir, @"docs\Manual.pdf"))); });
         menu.Items.Add(L("User guide", "使い方"), null,
                        delegate { Safe(() => OpenText(Path.Combine(Dir, @"docs\Guide.txt"))); });
         menu.Items.Add(L("API and privacy", "APIとプライバシー"), null,
@@ -426,7 +432,7 @@ partial class Tidy : ApplicationContext
                 x = new Entry { owner = Owner(h), done = paused };
                 seen[h] = x;
             }
-            if (!x.done && !x.attempted && !paused && !IsIconic(h))
+            if (!x.done && !x.attempted && !paused && (rules.Count > 0 || !IsIconic(h)))
                 pending.Add(h);
         }
         if (pending.Count == 0)
@@ -440,7 +446,7 @@ partial class Tidy : ApplicationContext
             map.TryGetValue(a.parent, out parent);
             if (parent != null && parent.birth > a.birth)
                 parent = null;
-            var kind = ignored.Contains(a.path) ? null : AutoKind(a, parent);
+            var kind = ignored.Contains(a.path) ? null : (LocalKind(a, parent) ?? AutoKind(a, parent));
             if (kind == null)
                 continue;
             int[] members;
@@ -515,7 +521,7 @@ partial class Tidy : ApplicationContext
             }
         }
     }
-    Tidy(EventWaitHandle signal)
+    static void RecoverWindows()
     {
         EnumWindows(delegate(IntPtr h, IntPtr l) {
             if (GetProp(h, TrayMarker) == new IntPtr(1))
@@ -526,6 +532,10 @@ partial class Tidy : ApplicationContext
             }
             return true;
         }, IntPtr.Zero);
+    }
+    Tidy(EventWaitHandle signal)
+    {
+        LoadRules();
         if (File.Exists(IgnoreFile))
             ignored.UnionWith(File.ReadAllLines(IgnoreFile));
         stop = signal;
@@ -542,7 +552,6 @@ partial class Tidy : ApplicationContext
             RestoreAll();
         };
         BuildMenu();
-        icon.Visible = true;
         tick.Interval = 400;
         tick.Tick += delegate
         {
@@ -564,13 +573,22 @@ partial class Tidy : ApplicationContext
                     Log("scan-error " + ex.GetType().Name);
                 }
             }
-            tick.Start();
+            if (!exiting) PollUpdates();
+            if (!exiting)
+                tick.Start();
         };
-        tick.Start();
-        Log("ready 1.0.0 pid=" + Process.GetCurrentProcess().Id);
     }
+    void StartTray()
+    {
+        RecoverWindows();
+        icon.Visible = true;
+        tick.Start();
+        Log("ready " + Current.ToString(3) + " pid=" + Process.GetCurrentProcess().Id);
+    }
+    bool exiting;
     protected override void ExitThreadCore()
     {
+        exiting = true;
         tick.Stop();
         foreach (var p in seen)
             if (p.Value.hidden && Alive(p.Key, p.Value) && GetProp(p.Key, TrayMarker) == new IntPtr(1))
@@ -589,24 +607,35 @@ partial class Tidy : ApplicationContext
         try
         {
             Directory.CreateDirectory(State);
+            string singleton = @"Local\" + RunName;
             if (args.Length == 1 && args[0] == "stop")
             {
-                using (var e = EventWaitHandle.OpenExisting(@"Local\FuruTerminalTidyPublicStop")) e.Set();
+                using (var e = EventWaitHandle.OpenExisting(singleton + "Stop")) e.Set();
                 return 0;
             }
-            if (args.Length != 0)
+            Guid token;
+            bool resume = args.Length == 2 && args[0] == "--resume" && Guid.TryParseExact(args[1], "N", out token);
+            if (!resume && args.Length != 0)
                 return 2;
-            bool first;
-            using (var mutex = new Mutex(true, @"Local\FuruTerminalTidyPublic", out first))
+            using (var mutex = new Mutex(false, singleton))
+            using (var e = new EventWaitHandle(false, EventResetMode.AutoReset, singleton + "Stop"))
             {
-                if (!first)
-                    return 0;
-                using (var e =
-                           new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\FuruTerminalTidyPublicStop"))
+                Application.EnableVisualStyles();
+                Tidy app = null;
+                if (resume)
                 {
-                    Application.EnableVisualStyles();
-                    Application.Run(new Tidy(e));
+                    app = new Tidy(e);
+                    using (var ready = EventWaitHandle.OpenExisting(ReadyName(args[1]))) ready.Set();
                 }
+                try { if (!mutex.WaitOne(resume ? 15000 : 0)) return 0; }
+                catch (AbandonedMutexException) { }
+                try
+                {
+                    if (app == null) app = new Tidy(e);
+                    app.StartTray();
+                    Application.Run(app);
+                }
+                finally { mutex.ReleaseMutex(); }
             }
             return 0;
         }

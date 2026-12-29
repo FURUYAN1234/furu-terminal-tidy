@@ -1,4 +1,4 @@
-FURU Terminal Tidy 1.0.0  |  Windows x64
+FURU Terminal Tidy 1.0.1  |  Windows x64
 
 1. Extract the whole ZIP to a permanent local folder. Run FuruTerminalTidy.exe as your normal user. Windows 11 x64 with .NET Framework 4.8 is the test target. No installer. The build is unsigned. Verify the source or build your own if you cannot verify the download.
 ZIP全体を移動しない場所に展開し、通常ユーザーで FuruTerminalTidy.exe を起動します。対象は .NET Framework 4.8 系のある Windows 11 x64。インストーラー不要、未署名です。入手元を確認できない場合は実行を控え、ソースを確認して自分でビルドしてください。
@@ -6,14 +6,25 @@ ZIP全体を移動しない場所に展開し、通常ユーザーで FuruTermin
 2. Look for the blue information icon near the clock, including the overflow area. Hover for the name. Right-click for actions. The interface follows the Windows UI language (Japanese or English).
 時計の横の隠れているインジケーターも開き、青い i にマウスを重ねて名前を確認。右クリックで操作します。表示はWindowsの言語に応じて日本語または英語です。
 
+Use PDF manual in the tray for an illustrated guide. / トレイの「PDFマニュアル」から図入りの説明書を開けます。
+
 3. Show restores one window. Show all or double-click restores all. Always show excludes the executable path after confirmation, across restarts. This can affect every script using the same runtime. Clear exclusions affects future windows.
 「表示」で1枚、「すべて表示」またはダブルクリックで全部戻します。「常に表示」は確認後、同じパスの実行ファイルを次回以降も除外します。Node.jsなどでは別のスクリプトにも及びます。「除外を解除」で今後の窓の除外を一括解除できます。
 
 4. Pause and show all before troubleshooting. Resume handles new windows. Manually restored windows stay visible in this session. Start at sign-in is optional and initially off.
 調査前に「一時停止してすべて表示」。再開後は新しい窓を対象にします。手動で戻した窓は同じ起動中は再収納しません。「サインイン時に起動」は任意、初期設定はオフです。
 
-5. To update, move or uninstall, untick Start at sign-in and choose Return to taskbar and quit. Hidden windows return minimized. Replace or remove the extracted folder. Local settings stay under %LOCALAPPDATA%\FuruTerminalTidyPublic until removed separately.
-更新・移動・削除前に自動起動をオフにし、「タスクバーに戻して終了」を選びます。収納中の窓は最小化で戻ります。展開フォルダーを入れ替えるか削除します。設定とログは上記フォルダーに残ります。
+5. Automatic updates are on by default. Tidy checks GitHub shortly after launch and every 24 hours. It verifies the publisher's update signature and the new EXE before replacing the running file. Right-click the tray icon to turn off automatic updates or select Check for updates now. / 自動アップデート は初期設定でオンです。起動直後と以降24時間ごとにGitHubを確認し、更新情報の署名と新版EXEの一致を確認してから本体を差し替えます。トレイを右クリックすると、自動更新をオフにしたり 今すぐ更新を確認 を選んだりできます。
+
+With windows tucked away, while paused or with the menu open, the new version waits for the next launch. Choose Restart to use to apply it sooner. Otherwise Tidy restarts itself. Sign-in settings and exclusions stay in place. / 収納中の窓があるとき、一時停止中、メニューを開いているときは次回起動時に切り替わります。すぐ使うには 再起動して適用 を選びます。それ以外は本体が自動で再起動します。自動起動の設定と除外リストは引き継ぎます。
+
+Coming from 1.0.0? Quit Tidy and replace the extracted folder once using the repository ZIP. Keep the same path for sign-in launch. / 1.0.0の場合は初回だけ終了してリポジトリのZIPを展開し直してください。自動起動を使う場合は元の場所に置きます。
+
+Reopen the menu for the result. Use a writable local folder and a standard account. Failed checks retry after two hours when enabled. Only the EXE changes. The included source, guides and SHA256SUMS.json describe the original ZIP. To recover manually, quit, turn off automatic updates first if possible, and restore FuruTerminalTidy.exe.previous as FuruTerminalTidy.exe or extract a fresh ZIP.
+メニューを開き直すと結果を確認できます。書き込み可能なローカルフォルダーで通常権限で使ってください。失敗時は自動更新がオンなら2時間後に再試行します。更新対象はEXEのみ。同梱ソース、説明書、SHA256SUMS.jsonは展開した時点の版です。手動復旧するときは可能なら自動更新をオフにして終了し、FuruTerminalTidy.exe.previous を FuruTerminalTidy.exe に戻すかZIPを展開し直します。
+
+6. To update manually, move or uninstall, untick Start at sign-in and choose Return to taskbar and quit. Hidden windows return minimized. Replace or remove the extracted folder. Local settings stay under %LOCALAPPDATA%\FuruTerminalTidyPublic until removed separately.
+手動更新・移動・削除前に自動起動をオフにし、「タスクバーに戻して終了」を選びます。収納中の窓は最小化で戻ります。展開フォルダーを入れ替えるか削除します。設定とログは上記フォルダーに残ります。
 
 Recovery / 復旧
 If the app stops unexpectedly, relaunch the same build to recover marked windows. If a job seems stuck, use Show all. A silent input prompt can look idle. Elevated, shared or ambiguous windows can remain visible. Already minimized windows are skipped while minimized.

@@ -3,3 +3,4 @@
 LICENSE -text
 requirements* -text
 custom_nodes/** -text
+*.pdf binary

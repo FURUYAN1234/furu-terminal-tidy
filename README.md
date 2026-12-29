@@ -2,7 +2,7 @@
 
 **Keep the job running. Put the quiet window away. / 裏の処理を動かしたまま、静かな黒い窓を片づける。**
 
-[![noteで読む / Read the article](docs/note-button.svg)](https://note.com/happy_duck780/n/n77bd4ec04e70) [![PDFマニュアル / Open the manual](docs/manual-button.svg)](https://github.com/FURUYAN1234/furu-terminal-tidy/blob/main/docs/Manual.pdf)
+[![noteで読む / Read the article](docs/note-button.svg)](https://note.com/happy_duck780/n/n77bd4ec04e70) [![PDFマニュアル / Download the manual](docs/manual-button.svg)](https://raw.githubusercontent.com/FURUYAN1234/furu-terminal-tidy/main/docs/Manual.pdf)
 
 [Download ZIP / 最新版ZIP](https://github.com/FURUYAN1234/furu-terminal-tidy/archive/refs/heads/main.zip) · [GitHub / リポジトリ](https://github.com/FURUYAN1234/furu-terminal-tidy) · [Guide / 使い方](docs/Guide.txt) · [Privacy / 保存情報](docs/Privacy.txt)
 

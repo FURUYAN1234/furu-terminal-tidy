@@ -1,0 +1,92 @@
+# FURU Terminal Tidy v1.0.0
+
+**Keep the job running. Put the quiet window away. / 裏の処理を動かしたまま、静かな黒い窓を片づける。**
+
+[Download ZIP / 最新版ZIP](https://github.com/FURUYAN1234/furu-terminal-tidy/archive/refs/heads/main.zip) · [GitHub / リポジトリ](https://github.com/FURUYAN1234/furu-terminal-tidy) · [Guide / 使い方](docs/Guide.txt) · [Privacy / 保存情報](docs/Privacy.txt)
+
+![A cat filing console windows into a tray / 黒い窓をトレイにしまう猫](docs/cover.png)
+
+A companion app launches a helper. A black window appears. Can you close it? Tidy watches for likely background consoles and moves eligible windows to the notification area. It never sends a close command to the job. / アプリを起動するたびに黒い窓が増える。閉じてよいか分からない。そんなとき、補助処理と判断できた窓を通知領域に収納します。処理に終了命令は送りません。
+
+## First minute / 最初の1分
+
+1. On Windows 11 x64 with .NET Framework 4.8 or later in the 4.x line, extract the entire ZIP to a folder you plan to keep. / Windows 11 x64、.NET Framework 4.8系で、ZIPを丸ごと保管先に展開します。
+2. Run **FuruTerminalTidy.exe** as a normal user. No installation or API key. This build is unsigned. Verify its origin before running. / 管理者権限なしで **FuruTerminalTidy.exe** を起動。インストールやAPIキーは不要です。未署名のため入手元を確認してください。
+3. Hover over the blue **i** near the clock to confirm the app name. Right-click it. Try **Show all** before enabling **Start at sign-in**. / 時計の横の青い **i** にマウスを重ねて名前を確認し、右クリック。まず「すべて表示」を試し、必要なら「サインイン時に起動」をオンにします。
+
+| What you need / やりたいこと | Tray action / 操作 |
+|---|---|
+| Bring back one job / 1枚だけ戻す | Show + process ID / 表示＋プロセス番号 |
+| Bring everything back / 全部戻す | Double-click the tray icon / アイコンをダブルクリック |
+| Protect a particular program / 特定のプログラムを除外 | Always show → confirm the full path / 常に表示 → パスを確認 |
+| Change your mind / 除外を取り消す | Clear exclusions for future windows / 除外を解除。次の窓から適用 |
+| Troubleshoot / 状況を確認 | Pause and show all / 一時停止してすべて表示 |
+| Remove the app / 削除 | Disable sign-in launch, return to taskbar and quit, remove the folder / 自動起動をオフにし、タスクバーに戻して終了後、フォルダーを削除 |
+
+**Always show applies to an executable path.** Excluding node.exe can exclude many scripts. / **除外は実行ファイルのパス単位。** node.exeを除外すると同じ環境の別スクリプトも対象外です。
+
+## Why a window stays visible / 残る窓には理由があります
+
+![Decision flow / 判定の流れ](docs/decision.png)
+
+Installed runtimes such as Node.js and Python, plus helpers such as workers and servers, are candidates under specific launch conditions. A filename alone is insufficient. Shell parents, shared consoles and unverified terminal layouts are skipped. / Node.jsやPython、workerやserverなどを、起動元や配置場所と組み合わせて判定。シェルから直接起動した場合や、複数プロセスで共有する窓、構成を確認できない端末は見送ります。
+
+**The cursor is a hint.** A silent prompt can be hidden. Log output can bring a window back. If a job appears stuck, choose Show all. / **カーソル位置は手がかりの一つ。** 無表示の入力待ちは収納されることがあり、ログ出力でも窓が戻ります。処理が進まないときは「すべて表示」を選んでください。
+
+## Experiment / 4窓の実験
+
+![Observed states over time / 時系列で見た窓の状態](docs/trace.png)
+
+| Test / 試験 | Visible / 表示 | Minimized / 最小化 | Hidden / 収納 |
+|---|---:|---:|---:|
+| Quiet helper / 無出力 | 3 | 1 | 22 |
+| Output after 7 s / 約7秒後に出力 | 15 | 1 | 10 |
+| Manual control / 手動相当 | 26 | 0 | 0 |
+| Prompt from start / 最初から文字あり | 26 | 0 | 0 |
+
+One Windows 11 run with four test consoles. Counts are samples, not success rates. / Windows 11で試験用コンソールを同時に動かした1回分。数字は状態の観測回数で、成功率ではありません。
+
+[Technical paper / 技術解説](docs/Design.md) · [Test source / 試験コード](tools/Probe.cs) · [Security / セキュリティ](SECURITY.md) · [Changes / 更新履歴](CHANGELOG.md)
+
+## Build and verify / ビルドと検証
+
+Verify an untouched extracted tree first with Python 3.10+. To compile from source, run build.cmd in a separate working copy. The .NET Framework x64 compiler creates a new EXE. Compiler timestamps can change its hash. / 変更前の展開物をPython 3.10以上で検証できます。ソースから作る場合は別の作業コピーでbuild.cmdを実行します。.NET Framework x64のコンパイラがEXEを生成します。ビルド時刻などによりハッシュが変わる場合があります。
+
+~~~cmd
+python tools\verify_package.py
+build.cmd
+~~~
+
+The manifest detects changes relative to the included list. It does not authenticate the publisher. / 同梱一覧との差異を調べる検査です。発行者の本人確認には使えません。
+
+[Source-available under the FURU Application Terms / FURU アプリ利用条件](LICENSE)
+
+## Related projects / 関連プロジェクト
+
+[Suite overview / 総合案内](https://note.com/happy_duck780/n/nbdf826604ce7)
+
+| Project / 名称 | Purpose / 用途 | Article / 解説 |
+|---|---|---|
+| [Super FURU AI 4-koma System](https://github.com/FURUYAN1234/nano-banana-pro) | Four-panel comics / 4コマ漫画 | [note](https://note.com/happy_duck780/n/ndf063558c1f5) |
+| [AI Story Maker](https://github.com/FURUYAN1234/story-maker) | Script planning / 脚本 | [note](https://note.com/happy_duck780/n/nd3d972922868) |
+| [AI Character Sheet Maker](https://github.com/FURUYAN1234/character-sheet-maker) | Character design / 人物設計 | [note](https://note.com/happy_duck780/n/neccbebd7d957) |
+| [AI漫画翻訳ツール](https://github.com/FURUYAN1234/comic-translation) | Comic translation / 漫画翻訳 | [note](https://note.com/happy_duck780/n/ne462dfc55ec8) |
+| [PanoForge](https://github.com/FURUYAN1234/panoforge) | Panoramas / パノラマ | [note](https://note.com/happy_duck780/n/nb53b121fef88) |
+| [AI Voice Comic Maker](https://github.com/FURUYAN1234/ai-voice-comic-maker) | Voiced comics / ボイスコミック | [note](https://note.com/happy_duck780/n/ndc6533c1512f) |
+| [物語バズメーカー](https://github.com/FURUYAN1234/viral-radar) | Story topics / 物語の題材 | [note](https://note.com/happy_duck780/n/ncc593101d77f) |
+| [ナレーション動画メーカー](https://github.com/FURUYAN1234/gemini-narration-studio) | Narrated video / 解説動画 | [note](https://note.com/happy_duck780/n/n97d49c1c98b1) |
+| [FURU Animation Studio / 漫画のアニメ制作](https://github.com/FURUYAN1234/furu-animation-studio) | Animation / アニメ | [note](https://note.com/happy_duck780/n/nf9a11835069c) |
+| [FURU Voice Lens](https://github.com/FURUYAN1234/furu-voice-lens) | Voice comparison / 声の比較 | [note](https://note.com/happy_duck780/n/n500688eb2cb5) |
+| [AI Image Bridge](https://github.com/FURUYAN1234/ai-image-bridge) | Image tools / 画像連携 | [note](https://note.com/happy_duck780/n/n6747a089fce7) |
+| [AIトレーサー なぞり君](https://github.com/FURUYAN1234/ai-tracer-nazori-kun) | Line tracing / 線画トレース | [note](https://note.com/happy_duck780/n/n75301de9493a) |
+| [MiniMax H3 Video](https://github.com/FURUYAN1234/comfyui-h3-workflows) | Video / 動画 | [note](https://note.com/happy_duck780/n/n15e732b3147b) |
+| [MiniMax H3 MV](https://github.com/FURUYAN1234/comfyui-h3-workflows) | Music videos / MV | [note](https://note.com/happy_duck780/n/ne8a84cb6db37) |
+| [KomaOrbit](https://github.com/FURUYAN1234/comfyui-h3-workflows) | Panel motion / コマ演出 | [note](https://note.com/happy_duck780/n/n3f68482d5edd) |
+| [長尺動画AnimeSharpアップスケーラー](https://github.com/FURUYAN1234/comfyui-long-video-upscaler) | Video upscaling / 高解像度化 | [note](https://note.com/happy_duck780/n/n0f190160e307) |
+| [日本語おまかせ作曲](https://github.com/FURUYAN1234/ComfyUI-YuE2-Japanese) | Music / 作曲 | [note](https://note.com/happy_duck780/n/n57df44cf7fd2) |
+| [日本語おまかせナレーション](https://github.com/FURUYAN1234/ComfyUI-Local-Narration-Japanese) | Narration / 読み上げ | [note](https://note.com/happy_duck780/n/nda7ed302d544) |
+| [MangaScreen JP](https://github.com/FURUYAN1234/ComfyUI-MangaScreen-JP) | Screen tones / トーン | [note](https://note.com/happy_duck780/n/n5c89a250fb82) |
+| [Local Handoff MCP](https://github.com/FURUYAN1234/local-handoff-mcp) | Project handoff / 引き継ぎ | [note](https://note.com/happy_duck780/n/n806c7bc6de94) |
+| [AI Usage / 残量（旧：Codex Usage）](https://github.com/FURUYAN1234/codex-usage-overlay) | Usage meter / 利用枠 | [note](https://note.com/happy_duck780/n/n98e53f17d74a) |
+| [CLIP Drop](https://github.com/FURUYAN1234/clip-drop) | CLIP file viewer / 原稿表示 | [note](https://note.com/happy_duck780/n/n8a38199a75db) |
+| [YUZU Creator Studio](https://github.com/FURUYAN1234/h3-creator-studio) | Video production / 動画制作 | — |

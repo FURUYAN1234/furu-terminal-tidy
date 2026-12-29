@@ -1,0 +1,20 @@
+FURU Terminal Tidy 1.0.0  |  Windows x64
+
+1. Extract the whole ZIP to a permanent local folder. Run FuruTerminalTidy.exe as your normal user. Windows 11 x64 with .NET Framework 4.8 is the test target. No installer. The build is unsigned. Verify the source or build your own if you cannot verify the download.
+ZIP全体を移動しない場所に展開し、通常ユーザーで FuruTerminalTidy.exe を起動します。対象は .NET Framework 4.8 系のある Windows 11 x64。インストーラー不要、未署名です。入手元を確認できない場合は実行を控え、ソースを確認して自分でビルドしてください。
+
+2. Look for the blue information icon near the clock, including the overflow area. Hover for the name. Right-click for actions. The interface follows the Windows UI language (Japanese or English).
+時計の横の隠れているインジケーターも開き、青い i にマウスを重ねて名前を確認。右クリックで操作します。表示はWindowsの言語に応じて日本語または英語です。
+
+3. Show restores one window. Show all or double-click restores all. Always show excludes the executable path after confirmation, across restarts. This can affect every script using the same runtime. Clear exclusions affects future windows.
+「表示」で1枚、「すべて表示」またはダブルクリックで全部戻します。「常に表示」は確認後、同じパスの実行ファイルを次回以降も除外します。Node.jsなどでは別のスクリプトにも及びます。「除外を解除」で今後の窓の除外を一括解除できます。
+
+4. Pause and show all before troubleshooting. Resume handles new windows. Manually restored windows stay visible in this session. Start at sign-in is optional and initially off.
+調査前に「一時停止してすべて表示」。再開後は新しい窓を対象にします。手動で戻した窓は同じ起動中は再収納しません。「サインイン時に起動」は任意、初期設定はオフです。
+
+5. To update, move or uninstall, untick Start at sign-in and choose Return to taskbar and quit. Hidden windows return minimized. Replace or remove the extracted folder. Local settings stay under %LOCALAPPDATA%\FuruTerminalTidyPublic until removed separately.
+更新・移動・削除前に自動起動をオフにし、「タスクバーに戻して終了」を選びます。収納中の窓は最小化で戻ります。展開フォルダーを入れ替えるか削除します。設定とログは上記フォルダーに残ります。
+
+Recovery / 復旧
+If the app stops unexpectedly, relaunch the same build to recover marked windows. If a job seems stuck, use Show all. A silent input prompt can look idle. Elevated, shared or ambiguous windows can remain visible. Already minimized windows are skipped while minimized.
+異常終了したら同じ版を再起動すると、印の付いた窓を最小化で戻します。処理が止まったように見えたら「すべて表示」。文字を出さない入力待ちは区別できません。権限の高い窓、共有中や判定不能の窓は残ることがあります。すでに最小化した窓はその間は対象外です。

@@ -89,4 +89,3 @@ The manifest detects changes relative to the included list. It does not authenti
 | [Local Handoff MCP](https://github.com/FURUYAN1234/local-handoff-mcp) | Project handoff / 引き継ぎ | [note](https://note.com/happy_duck780/n/n806c7bc6de94) |
 | [AI Usage / 残量（旧：Codex Usage）](https://github.com/FURUYAN1234/codex-usage-overlay) | Usage meter / 利用枠 | [note](https://note.com/happy_duck780/n/n98e53f17d74a) |
 | [CLIP Drop](https://github.com/FURUYAN1234/clip-drop) | CLIP file viewer / 原稿表示 | [note](https://note.com/happy_duck780/n/n8a38199a75db) |
-| [YUZU Creator Studio](https://github.com/FURUYAN1234/h3-creator-studio) | Video production / 動画制作 | — |

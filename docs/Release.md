@@ -2,7 +2,7 @@
 
 Quiet helper windows can move to the Windows notification area while their jobs continue. Double-click the icon to bring them back. / 補助処理を動かしたまま静かな窓を通知領域へ収納。アイコンのダブルクリックで戻せます。
 
-[Download ZIP / 最新版ZIP](https://github.com/FURUYAN1234/furu-terminal-tidy/archive/refs/heads/main.zip) · [Repository / リポジトリ](https://github.com/FURUYAN1234/furu-terminal-tidy)
+[Download Windows ZIP / 配布用ZIP（v1.0.1）](https://github.com/FURUYAN1234/furu-terminal-tidy/releases/download/v1.0.1/FURU-Terminal-Tidy-v1.0.1-windows-x64.zip) · [Repository / リポジトリ](https://github.com/FURUYAN1234/furu-terminal-tidy)
 
 Extract everything and run FuruTerminalTidy.exe as a standard user on Windows 11 x64. Unsigned. Sign-in launch is optional. / Windows 11 x64で全体を展開し通常権限でFuruTerminalTidy.exeを起動。未署名です。サインイン時の起動は任意です。
 

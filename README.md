@@ -4,7 +4,7 @@
 
 [![noteで読む / Read the article](docs/note-button.svg)](https://note.com/happy_duck780/n/n77bd4ec04e70) [![PDFマニュアル / Download the manual](docs/manual-button.svg)](https://raw.githubusercontent.com/FURUYAN1234/furu-terminal-tidy/main/docs/Manual.pdf)
 
-[Download ZIP / 最新版ZIP](https://github.com/FURUYAN1234/furu-terminal-tidy/archive/refs/heads/main.zip) · [GitHub / リポジトリ](https://github.com/FURUYAN1234/furu-terminal-tidy) · [Guide / 使い方](docs/Guide.txt) · [Privacy / 保存情報](docs/Privacy.txt)
+[Download Windows ZIP (v1.0.1) / 配布用ZIP（v1.0.1）](https://github.com/FURUYAN1234/furu-terminal-tidy/releases/download/v1.0.1/FURU-Terminal-Tidy-v1.0.1-windows-x64.zip) · [GitHub / 配布元（GitHubトップ）](https://github.com/FURUYAN1234/furu-terminal-tidy) · [Guide / 使い方](docs/Guide.txt) · [Privacy / 保存情報](docs/Privacy.txt)
 
 ![A cat filing console windows into a tray / 黒い窓をトレイにしまう猫](docs/cover.png)
 
@@ -12,9 +12,12 @@ A companion app launches a helper. A black window appears. Can you close it? Tid
 
 ## First minute / 最初の1分
 
-1. On Windows 11 x64 with .NET Framework 4.8 or later in the 4.x line, extract the entire ZIP to a folder you plan to keep. / Windows 11 x64、.NET Framework 4.8系で、ZIPを丸ごと保管先に展開します。
-2. Run **FuruTerminalTidy.exe** as a normal user. No installation or API key. This build is unsigned. Verify its origin before running. / 管理者権限なしで **FuruTerminalTidy.exe** を起動。インストールやAPIキーは不要です。未署名のため入手元を確認してください。
-3. Hover over the blue **i** near the clock to confirm the app name. Right-click it. Try **Show all** before enabling **Start at sign-in**. / 時計の横の青い **i** にマウスを重ねて名前を確認し、右クリック。まず「すべて表示」を試し、必要なら「サインイン時に起動」をオンにします。
+**Distribution format / 配布形式:** Distributed as a Windows x64 ZIP package (`FURU-Terminal-Tidy-v1.0.1-windows-x64.zip`, SHA-256: `fe3fb94559195c50c35b9f657e20971a5a481c3060223db5662cef566068f32b`). There is no standalone `.exe` release download (the EXE tracked in the repository is only the payload for in-app updates). / 配布は Windows x64 版 ZIP（`FURU-Terminal-Tidy-v1.0.1-windows-x64.zip`）のみで、単体 EXE 配布はありません（リポジトリ上の EXE はアプリ内更新の取得用です）。
+
+1. On Windows 11 x64 with .NET Framework 4.8 or later in the 4.x line, right-click `FURU-Terminal-Tidy-v1.0.1-windows-x64.zip`, choose **Extract All**, and extract the entire ZIP into a local folder you plan to keep. Keep the extracted files together. / Windows 11 x64・.NET Framework 4.8系で、配布用ZIPを右クリックして「すべて展開」を選び、保管用のローカルフォルダーへ丸ごと展開します。中身は一緒に保管してください。
+2. Open **FURU-Terminal-Tidy/FuruTerminalTidy.exe** as a normal user. No installer or API key is required. / 展開先の **FURU-Terminal-Tidy/FuruTerminalTidy.exe** を管理者権限なしで起動します。インストーラーやAPIキーは不要です。
+3. This app is unsigned. Windows may warn again after an update. Check the source and ZIP checksum. If a threat is detected or you are unsure, stop. Keep security protections on. / この版は未署名です。初回に許可しても、更新後などにWindowsの警告が再び表示されることがあります。配布元とZIPの照合値を確認し、脅威が検出された場合や判断に迷う場合は実行を中止してください。保護機能を無効にしたり、除外設定を追加したりしないでください。
+4. Hover over the blue **i** near the clock to confirm the app name. Right-click it. Try **Show all** before enabling **Start at sign-in**. / 時計の横の青い **i** にマウスを重ねて名前を確認し、右クリック。まず「すべて表示」を試し、必要なら「サインイン時に起動」をオンにします。
 
 | What you need / やりたいこと | Tray action / 操作 |
 |---|---|
@@ -99,5 +102,5 @@ The manifest detects changes relative to the included list. It does not authenti
 | [日本語おまかせナレーション](https://github.com/FURUYAN1234/ComfyUI-Local-Narration-Japanese) | Narration / 読み上げ | [note](https://note.com/happy_duck780/n/nda7ed302d544) |
 | [MangaScreen JP](https://github.com/FURUYAN1234/ComfyUI-MangaScreen-JP) | Screen tones / トーン | [note](https://note.com/happy_duck780/n/n5c89a250fb82) |
 | [Local Handoff MCP](https://github.com/FURUYAN1234/local-handoff-mcp) | Project handoff / 引き継ぎ | [note](https://note.com/happy_duck780/n/n806c7bc6de94) |
-| [AI Usage / 残量（旧：Codex Usage）](https://github.com/FURUYAN1234/codex-usage-overlay) | Usage meter / 利用枠 | [note](https://note.com/happy_duck780/n/n98e53f17d74a) |
+| [AI Usage / 残量（旧：Codex Usage）](https://github.com/FURUYAN1234/codex-usage-overlay) | Usage meter / 利用枠 | [note](https://note.com/happy_duck780/n/n75393114c6c7) |
 | [CLIP Drop](https://github.com/FURUYAN1234/clip-drop) | CLIP file viewer / 原稿表示 | [note](https://note.com/happy_duck780/n/n8a38199a75db) |
